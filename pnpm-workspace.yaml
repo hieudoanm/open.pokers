@@ -1,0 +1,5 @@
+packages:
+  - 'packages/**'
+  - '!packages/landing/out/**'
+  - '!packages/landing/.next/**'
+  - 'crates/pokers-wasm'

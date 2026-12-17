@@ -1,0 +1,3 @@
+# pokers
+
+Poker hand evaluation and Texas hold'em Monte Carlo equity simulation in Rust, exposed as a CLI and as WebAssembly in this static site.

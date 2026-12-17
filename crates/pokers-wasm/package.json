@@ -1,0 +1,35 @@
+{
+  "name": "@pokers/wasm",
+  "version": "0.0.1",
+  "description": "pokers - WebAssembly bindings for pokers-core",
+  "types": "./pkg/pokers_wasm.d.ts",
+  "main": "./pkg/pokers_wasm.js",
+  "exports": {
+    ".": {
+      "types": "./pkg/pokers_wasm.d.ts",
+      "import": "./pkg/pokers_wasm.js"
+    }
+  },
+  "keywords": [
+    "pokers",
+    "poker",
+    "wasm"
+  ],
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26.15.0"
+  },
+  "scripts": {
+    "lint": "make lint",
+    "test": "make test",
+    "build:wasm": "make build-wasm",
+    "build": "make build-wasm",
+    "format": "make format"
+  }
+}
