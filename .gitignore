@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+Cargo.lock.bak
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+packages/landing/.next/
+packages/landing/out/
+packages/landing/public/cards/
+.turbo/
+crates/pokers-wasm/pkg/
+coverage/
+target/

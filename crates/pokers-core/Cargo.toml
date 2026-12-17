@@ -1,0 +1,13 @@
+[package]
+name = "pokers-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Poker hand evaluation and Monte Carlo equity simulation"
+
+[lib]
+name = "poker"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }

@@ -1,0 +1,7 @@
+/* TEAM */
+Developer: hieudoanm
+Site: https://github.com/hieudoanm/pokers
+
+/* SITE */
+Standards: HTML5, CSS3, TypeScript, Rust, WebAssembly
+Software: Next.js, Tailwind CSS, DaisyUI
