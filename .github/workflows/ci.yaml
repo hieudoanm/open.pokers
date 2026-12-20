@@ -17,114 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  rust-quality:
-    name: Rust - Quality
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache cargo artifacts
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Check formatting
-        run: cargo fmt --all -- --check
-
-      - name: Run clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
-
-      - name: Run tests
-        run: cargo test --workspace
-
-      - name: Check WASM target
-        run: cargo check -p pokers-wasm --target wasm32-unknown-unknown
-
-  cli-audit:
-    name: CLI - Audit
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      checks: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Audit dependencies
-        uses: rustsec/audit-check@v2.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-  cli-build:
-    name: CLI - Build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    # Release binaries are only needed for the master-branch release job;
-    # PRs are covered by the `rust-quality` job.
-    if: github.event_name != 'pull_request'
-    needs: rust-quality
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - macos-latest
-          - macos-26-intel
-          - ubuntu-latest
-          - ubuntu-26.04-arm
-          - windows-latest
-          - windows-11-arm
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo artifacts
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Build release binary
-        run: cargo build --release --locked -p pokers-cli
-
-      - name: Package binary
-        shell: bash
-        run: |
-          mkdir -p dist
-          case "${{ matrix.os }}" in
-            ubuntu-latest) cp target/release/pokers dist/cli-pokers-x86_64-unknown-linux-gnu ;;
-            ubuntu-26.04-arm) cp target/release/pokers dist/cli-pokers-aarch64-unknown-linux-gnu ;;
-            macos-latest) cp target/release/pokers dist/cli-pokers-aarch64-apple-darwin ;;
-            macos-26-intel) cp target/release/pokers dist/cli-pokers-x86_64-apple-darwin ;;
-            windows-latest) cp target/release/pokers.exe dist/cli-pokers-x86_64-pc-windows-msvc.exe ;;
-            windows-11-arm) cp target/release/pokers.exe dist/cli-pokers-aarch64-pc-windows-msvc.exe ;;
-          esac
-          chmod +x dist/cli-pokers-*
-
-      - name: Smoke test
-        shell: bash
-        run: |
-          case "${{ matrix.os }}" in
-            windows-*) ./target/release/pokers.exe --help ;;
-            *) ./target/release/pokers --help ;;
-          esac
-
-      - name: Upload CLI binary
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: cli-pokers-${{ matrix.os }}
-          path: dist/cli-pokers-*
-          if-no-files-found: error
-          retention-days: 7
-
   release:
     name: Release
-    needs: cli-build
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -132,21 +26,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-
-      - name: Download CLI artifacts
-        uses: actions/download-artifact@v8.0.2
-        with:
-          path: dist
-          pattern: cli-pokers-*
-          merge-multiple: true
-
+      - name: Download CLI artifacts (ci-cli)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cli.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-cli run for ${sha}" >&2
+            exit 1
+          fi
+          gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
+            --jq '.artifacts[].name' | while read -r name; do
+              case "$name" in cli-pokers-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
+            done
       - name: Delete existing latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest || true
-
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
