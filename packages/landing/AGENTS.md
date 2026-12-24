@@ -1,7 +1,8 @@
 # AGENTS.md — packages/landing
 
-Next.js marketing site + browser poker tools for `pokers` → GitHub Pages
-(`https://hieudoanm.github.io/pokers/`).
+Next.js marketing site for `pokers` → GitHub Pages
+(`https://hieudoanm.github.io/pokers/`). The equity calculator lives in the
+desktop app (`packages/apps/desktop/tauri`), not here.
 
 ## Commands
 
@@ -14,37 +15,22 @@ pnpm run typecheck
 pnpm run test       # vitest
 ```
 
-`dev`/`build` sync card PNGs from `packages/data/cards` into the
-gitignored `public/cards/` directory and auto-run
-`pnpm --filter @pokers/wasm build:wasm` when
-`crates/pokers-wasm/pkg/pokers_wasm.js` is missing.
+There is no card-image sync or WASM build step — the landing is pure
+marketing copy.
 
 ## Structure
 
-- `src/app/` — routes: `/` (marketing), `/app/` (tool index),
-  `/app/equity/` (equity calculator), `sitemap.ts`
-- `src/app/app/shared.ts` — WASM loader (`ensureWasm`), `EquityResult` /
-  `EvaluationResult` types, `parseWasm`, `cardTokens`, `formatPercent`,
-  `categoryLabel`, `errorMessage`
+- `src/app/` — routes: `/` (marketing), `sitemap.ts`
 - `src/components/molecules/` — Hero, Navbar, Features, Terminal, CTA,
   Footer, SectionHead, ThemeToggle
-- `src/components/poker-tools/` — `POKER_TOOLS` registry (`index.ts`),
-  `equity.tsx` (the tool UI), `shared.tsx` (`WasmGate` loading/error wrapper)
 - `src/test-stubs/` — `next/font/google` stub for vitest
-- `scripts/sync-cards.mjs` — copies canonical card PNGs from
-  `packages/data/cards/{C,D,H,S}` to generated `public/cards/`
 
 ## Conventions
 
 - Arrow functions only; `FC` type for components; `@/*` path alias.
-- Client components (`'use client'`) for anything touching WASM — the
-  equity tool calls `equity()`/`evaluate()` from `@pokers/wasm`, which
-  returns JSON strings parsed via `parseWasm`.
-- Wrap WASM-dependent UI in `WasmGate` so the page renders a loading
-  spinner until `ensureWasm()` resolves.
+- No poker computation or WASM here — that lives in
+  `packages/apps/desktop/tauri`. Do not reintroduce tool routes.
 - DaisyUI 5 component classes; Tailwind 4 utilities; `react-icons/pi`.
-- Hero and board cards are picked with rank/suit select pairs. Never turn
-  them back into free-form text inputs; selected cards use the synced PNGs.
 - `output: "export"` must stay; `basePath`/`assetPrefix` are `/pokers` in
   production only (`next.config.ts` keys off `NODE_ENV`).
 - Vitest coverage thresholds are 80% across the board

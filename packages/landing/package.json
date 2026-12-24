@@ -9,15 +9,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "dev": "pnpm run sync:cards && ([ -f ../../crates/pokers-wasm/pkg/pokers_wasm.js ] || pnpm --filter @pokers/wasm build:wasm) && next dev",
+    "dev": "next dev",
     "prebuild": "rimraf .next out",
-    "build": "pnpm run sync:cards && ([ -f ../../crates/pokers-wasm/pkg/pokers_wasm.js ] || pnpm --filter @pokers/wasm build:wasm) && next build",
-    "predev": "kill-port 3000",
-    "sync:cards": "node scripts/sync-cards.mjs"
+    "build": "next build",
+    "predev": "kill-port 3000"
   },
   "dependencies": {
-    "@pokers/wasm": "workspace:*",
-    "@tailwindcss/typography": "0.5.20",
     "daisyui": "5.8.3",
     "next": "16.5.3",
     "react": "19.3.1",

@@ -14,10 +14,8 @@ const BASE = process.env.NODE_ENV === 'production' ? '/pokers' : '';
 const LOGO =
   process.env.NODE_ENV === 'production' ? '/pokers/logo.svg' : '/favicon.svg';
 
-const NAV_LINKS = [{ label: 'App', href: '/app/' }];
-
 const DESCRIPTION =
-  'Evaluate Texas hold’em hands and estimate showdown equity with a deterministic 10,000-run Monte Carlo engine in Rust, CLI and WebAssembly.';
+  'Evaluate Texas hold’em hands and estimate showdown equity with a deterministic 10,000-run Monte Carlo engine in Rust — CLI and desktop app.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/pokers/'),
@@ -33,7 +31,6 @@ export const metadata: Metadata = {
     'Monte Carlo simulation',
     'hand evaluator',
     'Rust',
-    'WebAssembly',
     'CLI'
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/pokers' }],
@@ -90,12 +87,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <Navbar
-        name="pokers"
-        logoSrc={LOGO}
-        links={NAV_LINKS}
-        githubUrl={GITHUB}
-      />
+      <Navbar name="pokers" logoSrc={LOGO} links={[]} githubUrl={GITHUB} />
       {children}
       <Footer
         name="pokers"

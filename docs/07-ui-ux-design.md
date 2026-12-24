@@ -1,16 +1,16 @@
 # 07 — UI/UX design
 
-## Routes
+## Landing routes
 
-| Route          | Purpose                                                  |
-| -------------- | -------------------------------------------------------- |
-| `/`            | Marketing home — hero, features grid, terminal demo, CTA |
-| `/app/`        | Tool index — cards for each poker tool (`POKER_TOOLS`)   |
-| `/app/equity/` | Equity simulator                                         |
+| Route | Purpose                                                  |
+| ----- | -------------------------------------------------------- |
+| `/`   | Marketing home — hero, features grid, terminal demo, CTA |
 
-All routes are statically exported; `basePath` is `/pokers` in production.
+The landing is statically exported; `basePath` is `/pokers` in production.
+The desktop app is also a static export and contains `/` (equity), `/evaluate`
+and `/playground`.
 
-## Equity tool (`/app/equity/`)
+## Equity tool (desktop app, `packages/apps/desktop/tauri`)
 
 - `WasmGate` wraps the tool: spinner while `ensureWasm()` loads the module,
   error alert on failure.
@@ -23,7 +23,23 @@ All routes are statically exported; `basePath` is `/pokers` in production.
   breakdown, raw JSON and seed echo for reproducibility.
 - Runs inside `window.setTimeout(…, 25)` so the pending state can paint before the
   synchronous WASM computation starts.
-- All computation is client-side WASM — nothing is uploaded.
+- All computation is client-side WASM inside the Tauri webview — nothing
+  is uploaded.
+
+## Playground (desktop app, `/playground`)
+
+- Users choose 1–9 computer players; the badge always shows total seats as
+  `N/10 players`.
+- The table shows community cards, pot, current bet, dealer button, acting
+  player, stacks, street bets and each player's hole cards. Computer cards
+  remain face-down until a showdown completes.
+- The human can fold, check/call, or bet/raise depending on the legal action
+  envelope returned by `pokers-core`; invalid actions are disabled rather than
+  validated in TypeScript.
+- Computer turns are stepped with a short UI delay so users can follow the
+  hand log. Completed hands expose winners and a "Deal next hand" action.
+- All game rules come from the `playground_*` WASM exports. React owns only
+  rendering and timing.
 
 ## Design system
 

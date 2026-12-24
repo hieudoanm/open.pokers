@@ -1,0 +1,220 @@
+name: CI / Desktop
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/apps/desktop/**'
+      - 'packages/data/**'
+      - 'crates/**'
+      - '.github/workflows/ci-desktop.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+  pull_request:
+    paths:
+      - 'packages/apps/desktop/**'
+      - 'packages/data/**'
+      - 'crates/**'
+      - '.github/workflows/ci-desktop.yaml'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'turbo.json'
+      - 'package.json'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop-quality:
+    name: Desktop - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Cache wasm-bindgen CLI
+        id: cache-wasm-bindgen
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-cli-0.2.130
+
+      - name: Install wasm-bindgen CLI
+        if: steps.cache-wasm-bindgen.outputs.cache-hit != 'true'
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Build pokers-wasm bindings
+        run: make -C crates/pokers-wasm build-wasm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: packages/apps/desktop/tauri
+        run: pnpm typecheck
+
+      - name: Lint
+        working-directory: packages/apps/desktop/tauri
+        run: pnpm lint
+
+      - name: Test with coverage
+        working-directory: packages/apps/desktop/tauri
+        run: pnpm test:coverage
+
+      - name: Build web export
+        working-directory: packages/apps/desktop/tauri
+        run: pnpm build
+
+      - name: Upload web export artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: desktop-web-export
+          path: packages/apps/desktop/tauri/out
+          if-no-files-found: error
+          retention-days: 7
+
+  desktop-rust:
+    name: Desktop - Rust
+    # macOS runner: Tauri's Linux backend needs webkit2gtk/GTK system deps;
+    # fmt/clippy/test only need the host toolchain on macOS.
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: packages/apps/desktop/tauri/src-tauri
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy, llvm-tools
+
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@v2.91.7
+        with:
+          tool: cargo-llvm-cov
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/tauri/src-tauri
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --lib
+
+      - name: Coverage
+        run: >-
+          cargo llvm-cov --lib --summary-only
+          --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80
+
+      - name: Check
+        run: cargo check
+
+  desktop-tauri-build:
+    name: Desktop - Tauri Build (macOS DMG)
+    needs: [desktop-quality, desktop-rust]
+    # Release bundles are only needed for the master-branch release job;
+    # PRs are covered by the `desktop-quality` job.
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: |
+            crates
+            packages/apps/desktop/tauri/src-tauri
+
+      - name: Cache wasm-bindgen CLI
+        id: cache-wasm-bindgen
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-cli-0.2.130
+
+      - name: Install wasm-bindgen CLI
+        if: steps.cache-wasm-bindgen.outputs.cache-hit != 'true'
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Build pokers-wasm bindings
+        run: make -C crates/pokers-wasm build-wasm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Pokers.app + DMG
+        working-directory: packages/apps/desktop/tauri
+        run: pnpm tauri:build
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pokers-macos-arm64
+          path: |
+            packages/apps/desktop/tauri/src-tauri/target/release/bundle/dmg/*.dmg
+            packages/apps/desktop/tauri/src-tauri/target/release/bundle/macos/*.app
+          if-no-files-found: error
+          retention-days: 7

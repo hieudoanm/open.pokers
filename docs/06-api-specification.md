@@ -22,15 +22,33 @@ pokers evaluate <cards>
 equity(hero: string, board: string, opponents: number,
        iterations: number, seed: bigint): string | null
 evaluate(cards: string): string | null
+
+playground_config(): string | null
+playground_create(computerPlayers: number, seed: bigint): string | null
+playground_next_hand(state: string): string | null
+playground_available_actions(state: string, playerIndex: number): string | null
+playground_action(state: string, playerIndex: number, action: string): string | null
+playground_machine_action(state: string): string | null
+playground_pot_total(state: string): string | null
 ```
 
-- Inputs are card strings (`"As,Kh"`); `board` may be `""`.
+- Card inputs are card strings (`"As,Kh"`); `board` may be `""`.
 - `seed` is `bigint`; pass `-1n` for time-based entropy.
-- Return value is a JSON **string** — `JSON.parse` it — or `null` on
-  invalid input. Never throws for bad cards; throws only on WASM-level
+- Every return value is a JSON **string** — `JSON.parse` it — or `null` on
+  invalid input. Never throws for bad cards/actions; throws only on WASM-level
   failures.
+- Playground calls are stateless. `state` is the exact serialized `GameState`
+  returned by the previous call, and each successful transition returns a new
+  serialized `GameState`.
+- `action` is one of `fold`, `check`, `call`, `bet`, `raise`.
+- `playground_config` returns the core-owned rule configuration (player bounds,
+  blinds, starting stack and betting cap) so frontends do not duplicate it.
+- `playground_create` accepts 1–9 computer players, so the table never exceeds
+  10 seats including the human.
+- `GameState.rng_state` is a decimal string inside the JSON, not a number, to
+  preserve full `u64` precision in JavaScript.
 
 ## JSON shapes
 
-See [data-model.md](./05-data-model.md) — `EquityResult` and
-`EvaluationResult`/`HandValue`.
+See [data-model.md](./05-data-model.md) — `EquityResult`,
+`EvaluationResult`/`HandValue`, `GameState`, `AvailableActions` and `Winner`.

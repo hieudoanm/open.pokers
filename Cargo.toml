@@ -1,5 +1,7 @@
 [workspace]
 members = ["crates/*"]
+# Tauri desktop shell builds separately (git-pinned deps, own lockfile).
+exclude = ["packages/apps/desktop/tauri/src-tauri"]
 resolver = "2"
 
 [workspace.package]

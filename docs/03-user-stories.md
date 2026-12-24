@@ -3,8 +3,10 @@
 ## CLI user (analyst / developer)
 
 - "As a poker analyst, I want to run `pokers equity --hero 'As Ah' -o 6 -n
+
 100000 --seed 42 --json` in a script so results are reproducible across
   runs and machines."
+
 - "As a developer, I want `pokers evaluate 'As Ks Qs Js Ts 9c 8d'` to tell me
   the exact hand category so I can sanity-check simulation output."
 

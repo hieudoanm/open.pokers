@@ -1,0 +1,4 @@
+# cargo llvm-cov output
+*.profraw
+*.profdata
+lcov.info

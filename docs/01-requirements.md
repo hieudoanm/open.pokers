@@ -12,15 +12,19 @@
   fractionally), and a per-category breakdown.
 - Accept an optional seed for fully deterministic output; without one, use
   time-based entropy.
-- Expose the same engine to the CLI, WASM, and the browser tool.
+- Support a fixed-limit practice table for one human plus an adjustable 1–9
+  computer players, never exceeding 10 seats including the user.
+- Expose the same engine to the CLI, WASM, and the desktop app.
 
 ## Non-functional
 
 - `pokers-core` has zero I/O and zero platform dependencies — pure logic,
   `serde` only.
 - WASM exports must stay small and JSON-serialisable.
-- Simulation must be fast enough for 50k+ iterations in the browser
-  (release WASM) and the CLI.
+- Simulation must be fast enough for 50k+ iterations in the
+  desktop app (release WASM) and the CLI.
+- Playground state transitions must round-trip through JSON without losing RNG
+  precision or duplicating game rules in TypeScript.
 - All public behaviour is reproducible: same inputs + same seed → same
   `EquityResult` on every platform.
 

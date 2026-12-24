@@ -5,14 +5,13 @@
 - `packages/landing` builds a static export (`output: "export"`) into
   `out/`; `basePath`/`assetPrefix` are `/pokers` in production
   (`NODE_ENV=production`), empty in dev.
-- CI job `landing-build` (ubuntu): Rust toolchain (wasm32 target) →
-  `wasm-bindgen-cli` (cached) → `make -C crates/pokers-wasm build-wasm` →
-  pnpm install → landing typecheck/lint/test/build →
-  `actions/upload-pages-artifact` (`packages/landing/out`).
+- CI job `landing-build` (ubuntu): pnpm install → landing
+  typecheck/lint/test/build → `actions/upload-pages-artifact`
+  (`packages/landing/out`).
 - CI job `landing-deploy`: `actions/deploy-pages` on `master` pushes,
   `github-pages` environment.
-- Live URL: <https://hieudoanm.github.io/pokers/> (equity tool at
-  `/pokers/app/equity/`).
+- Live URL: <https://hieudoanm.github.io/pokers/> (marketing only; the
+  equity tool ships in the desktop app).
 
 ## CLI / WASM
 

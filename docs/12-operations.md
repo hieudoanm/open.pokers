@@ -24,7 +24,7 @@ pnpm --filter @pokers/landing dev   # landing only
 
 ## Troubleshooting
 
-- **`@pokers/wasm` resolves but `init()` fails in browser** — stale
+- **`@pokers/wasm` resolves but `init()` fails in the desktop app** — stale
   `pkg/`; run `make wasm` to regenerate.
 - **`wasm-bindgen` version mismatch errors** — CLI and crate versions must
   match (0.2.130); reinstall with

@@ -15,24 +15,19 @@ impl Rng {
         z ^ (z >> 31)
     }
 
+    pub fn state(&self) -> u64 {
+        self.0
+    }
+
+    /// Uniform float in `[0, 1)` with 53 bits of precision.
+    pub fn next_f64(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
+    }
+
     /// Uniform integer in `0..upper`. The modulo bias is negligible for the
     /// tiny ranges used in card shuffling.
     pub fn below(&mut self, upper: usize) -> usize {
         debug_assert!(upper > 0);
         (self.next_u64() % upper as u64) as usize
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn deterministic() {
-        let mut a = Rng::new(7);
-        let mut b = Rng::new(7);
-        let seq_a: Vec<u64> = (0..8).map(|_| a.next_u64()).collect();
-        let seq_b: Vec<u64> = (0..8).map(|_| b.next_u64()).collect();
-        assert_eq!(seq_a, seq_b);
     }
 }

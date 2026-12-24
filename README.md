@@ -1,7 +1,8 @@
 # pokers
 
-Poker hand evaluation and Monte Carlo equity simulation — one Rust engine,
-three surfaces: a CLI, a WebAssembly module, and a browser tool.
+Poker hand evaluation, Monte Carlo equity simulation, and a fixed-limit
+multiplayer playground — one Rust engine, three surfaces: a CLI, a WebAssembly
+module, and a desktop app.
 
 Know your odds before you commit your chips.
 
@@ -13,8 +14,11 @@ Know your odds before you commit your chips.
 - **Seven-card evaluator** — ranks the best five-card hand out of five to
   seven cards, with full tie-breakers (wheel straights, kickers, quads vs
   full house, and so on).
+- **Playground** — play fixed-limit Texas hold'em against 1–9 computer
+  players (maximum 10 seats including you), with blinds, capped betting,
+  machine opponents, showdowns, split pots and rotating dealer positions.
 - **Deterministic by seed** — pass a seed and every platform reproduces the
-  exact same simulation stream, so results are auditable and shareable.
+  exact same simulation/table stream, so results are auditable and shareable.
 
 ## Three ways to use it
 
@@ -22,14 +26,15 @@ Know your odds before you commit your chips.
 | -------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `pokers` CLI   | `crates/pokers-cli`                                                                   | Scripts, notebooks, quick terminal checks — human tables or `--json`                    |
 | `@pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
-| Landing site   | `packages/landing` → [hieudoanm.github.io/pokers](https://hieudoanm.github.io/pokers) | The equity calculator at `/app/equity/`, fully client-side                              |
+| Desktop app    | `packages/apps/desktop/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@pokers/wasm`, bundled with Tauri 2 |
+| Landing site   | `packages/landing` → [hieudoanm.github.io/pokers](https://hieudoanm.github.io/pokers) | Marketing site only — the simulator moved to the desktop app                           |
 
 ```bash
 # CLI
 cargo run --release -p pokers-cli -- equity --hero "As Ah" --board "Kh Qh 2c" -o 3 -n 50000 --seed 7
 cargo run --release -p pokers-cli -- evaluate "As Ks Qs Js Ts 9c 8d"
 
-# WASM (from packages/landing or any pnpm workspace consumer)
+# WASM (from the desktop app or any pnpm workspace consumer)
 import { equity, evaluate } from '@pokers/wasm';
 equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n);   // JSON string or null
 ```
@@ -39,11 +44,12 @@ equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n);   // JSON string or null
 ```text
 pokers/
 ├── crates/
-│   ├── pokers-core/    # cards, 7-card evaluator, Monte Carlo equity, seeded RNG
+│   ├── pokers-core/    # cards, evaluator, Monte Carlo equity, playground engine, seeded RNG
 │   ├── pokers-cli/     # `pokers` binary — clap subcommands equity/evaluate
 │   └── pokers-wasm/    # wasm-bindgen cdylib → pkg/ (pnpm package @pokers/wasm)
 ├── packages/
 │   ├── data/cards/     # canonical PNG card faces
+│   ├── apps/desktop/tauri/ # Next.js 16 + Tauri 2 desktop app
 │   └── landing/        # Next.js 16 static export → GitHub Pages (/pokers)
 ├── docs/               # numbered design/engineering series
 ├── scripts/            # ci.sh, install-local.sh
@@ -64,12 +70,14 @@ From a local checkout, use `./scripts/install-local.sh` instead.
 
 ```bash
 # one-shot local CI reproduction
-make ci          # fmt + clippy + tests + wasm pkg + landing checks
+make ci          # fmt + clippy + tests + wasm pkg + web/desktop checks
 
 # or piece by piece
 cargo test --workspace
-make wasm        # builds crates/pokers-wasm/pkg (needed by the landing)
-pnpm install && pnpm --filter @pokers/landing dev   # http://localhost:3000
+make wasm        # builds crates/pokers-wasm/pkg (needed by the desktop app)
+pnpm install
+pnpm --filter @pokers/desktop-tauri dev   # http://localhost:3400 (desktop frontend)
+pnpm --filter @pokers/landing dev       # http://localhost:3000 (marketing site)
 ```
 
 ## Conventions
@@ -78,8 +86,10 @@ pnpm install && pnpm --filter @pokers/landing dev   # http://localhost:3000
 - `pokers-core` owns all logic — CLI and WASM are thin adapters.
 - WASM exports return `serde_json` strings (or `null` on invalid input);
   `seed = -1` means time-based entropy.
-- Landing is a static export (`output: "export"`, `basePath: "/pokers"`);
-  all simulation runs in the browser via the WASM module.
+- The desktop app (`packages/apps/desktop/tauri`) is a static Next.js
+  export wrapped by Tauri 2; all simulation and playground logic runs
+  client-side via the WASM module. The TypeScript playground adapter only
+  converts state casing/serialization — game rules stay in `pokers-core`.
 - Conventional Commits enforced by commitlint + husky/lint-staged.
 
 ## License

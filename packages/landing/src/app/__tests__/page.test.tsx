@@ -9,6 +9,6 @@ describe('home page', () => {
       screen.getByText('Poker equity, simulated locally.')
     ).toBeInTheDocument();
     expect(screen.getByText('10,000-run Monte Carlo')).toBeInTheDocument();
-    expect(screen.getAllByText('Open simulator').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Install the CLI').length).toBeGreaterThan(0);
   });
 });

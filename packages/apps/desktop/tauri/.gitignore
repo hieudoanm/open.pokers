@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+coverage
+test-results
+playwright-report
+.DS_Store
+.env*.local
+public/cards
+e2e/screenshots

@@ -1,7 +1,7 @@
 # pokers-wasm — Agent Guide
 
 WebAssembly bindings for `pokers-core`, consumed by
-`packages/landing` via the pnpm package `@pokers/wasm`
+`packages/apps/desktop/tauri` via the pnpm package `@pokers/wasm`
 (`workspace:*`). See the workspace [`README.md`](../../README.md) and
 [`AGENTS.md`](../../AGENTS.md).
 
@@ -31,7 +31,14 @@ installs it automatically if missing.
   so Rust consumers/tests can link it natively.
 - Exported functions return JSON **strings** (or `null` on invalid input):
   `equity(hero, board, opponents, iterations, seed)` → `EquityResult` JSON,
-  `evaluate(cards)` → `HandValue` JSON.
+  `evaluate(cards)` → `HandValue` JSON, and the playground functions
+  (`playground_config`, `playground_create`, `playground_next_hand`,
+  `playground_available_actions`, `playground_action`,
+  `playground_machine_action`, `playground_pot_total`)
+  → `GameState`/`AvailableActions`/number JSON.
+- Playground functions are stateless adapters: the caller serializes the last
+  `GameState` and passes it back for the next transition. Do not add hidden
+  global table state here.
 - Card inputs are comma/space-separated strings (`"As,Kh"`); `seed < 0`
   selects time-based entropy via `seed_or_entropy`.
 

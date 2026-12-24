@@ -1,5 +1,4 @@
 import type { Metadata, NextPage } from 'next';
-import Link from 'next/link';
 import CTA from '@/components/molecules/CTA';
 import Features, { type Feature } from '@/components/molecules/Features';
 import Hero from '@/components/molecules/Hero';
@@ -34,7 +33,7 @@ const FEATURES: Feature[] = [
   {
     icon: PiGauge,
     title: 'Deterministic seeds',
-    body: 'Pass a seed in the CLI or browser tool and every platform reproduces the same simulation stream.'
+    body: 'Pass a seed in the CLI or desktop app and every platform reproduces the same simulation stream.'
   },
   {
     icon: PiTerminalWindow,
@@ -44,12 +43,12 @@ const FEATURES: Feature[] = [
   {
     icon: PiCode,
     title: 'Rust core, thin edges',
-    body: 'pokers-core owns cards, evaluation and simulation; pokers-cli and pokers-wasm are small adapters over it.'
+    body: 'pokers-core owns cards, evaluation and simulation; the CLI and desktop app are thin adapters over it.'
   },
   {
     icon: PiShootingStar,
     title: 'Fully local',
-    body: 'No servers, accounts or uploads. The browser calculator runs the Rust engine as WebAssembly on your device.'
+    body: 'No servers, accounts or uploads. The desktop app runs the Rust engine as WebAssembly on your device.'
   }
 ];
 
@@ -127,8 +126,8 @@ const HomePage: NextPage = () => (
   <main>
     <Hero
       title="Poker equity, simulated locally."
-      description="A Rust Texas hold’em evaluator and Monte Carlo equity engine — as a small CLI and as WebAssembly in your browser."
-      primary={{ label: 'Open simulator', href: '/app/equity/' }}
+      description="A Rust Texas hold’em evaluator and Monte Carlo equity engine — as a small CLI and a native desktop app."
+      primary={{ label: 'Get started', href: '#install' }}
       secondary={{ label: 'See it in action', href: '#demo' }}
       stats={[
         { value: '10k', label: 'default simulations' },
@@ -141,7 +140,7 @@ const HomePage: NextPage = () => (
 
     <Features
       title="A poker engine with sharp edges removed."
-      description="Cards, evaluation and Monte Carlo sampling live in one tested Rust core; the CLI and browser app are thin adapters."
+      description="Cards, evaluation and Monte Carlo sampling live in one tested Rust core; the CLI and desktop app are thin adapters."
       features={FEATURES}
     />
 
@@ -156,28 +155,6 @@ const HomePage: NextPage = () => (
             <Terminal key={terminal.caption} lines={terminal.lines} />
           ))}
         </div>
-      </div>
-    </section>
-
-    <section className="py-20">
-      <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div>
-          <p className="text-primary text-sm font-semibold tracking-wide uppercase">
-            Browser simulator
-          </p>
-          <h2 className="text-base-content m-0 mt-2 text-3xl font-bold tracking-tight text-balance">
-            The same engine, compiled to WebAssembly.
-          </h2>
-          <p className="text-base-content/60 mt-4 text-lg">
-            Enter hero cards, an optional flop/turn/river, opponent count and a
-            seed. The landing page calls <code>pokers-core</code> through{' '}
-            <code>@pokers/wasm</code> — no card data leaves your browser.
-          </p>
-          <Link href="/app/equity/" className="btn btn-primary mt-6">
-            Run 10,000 simulations
-          </Link>
-        </div>
-        <Terminal lines={HERO_LINES} />
       </div>
     </section>
 
@@ -214,8 +191,8 @@ const HomePage: NextPage = () => (
 
     <CTA
       title="Ready to run the board?"
-      description="Estimate Texas hold’em equity with a deterministic Rust Monte Carlo engine — in the terminal or in your browser."
-      primary={{ label: 'Open simulator', href: '/app/equity/' }}
+      description="Estimate Texas hold’em equity with a deterministic Rust Monte Carlo engine — in the terminal or on your desktop."
+      primary={{ label: 'Install the CLI', href: '#install' }}
       secondary={{ label: 'View on GitHub', href: GITHUB, external: true }}
     />
   </main>

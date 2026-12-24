@@ -49,28 +49,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache cargo artifacts
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Cache wasm-bindgen CLI
-        id: cache-wasm-bindgen
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.cargo/bin/wasm-bindgen
-          key: wasm-bindgen-cli-0.2.130
-
-      - name: Install wasm-bindgen CLI
-        if: steps.cache-wasm-bindgen.outputs.cache-hit != 'true'
-        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
-
-      - name: Build pokers-wasm bindings
-        run: make -C crates/pokers-wasm build-wasm
-
       - name: Setup pnpm
         uses: pnpm/action-setup@v6.1.1
 

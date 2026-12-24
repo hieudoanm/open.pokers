@@ -2,18 +2,23 @@
 
 ## Rust (`cargo test --workspace`)
 
-- `pokers-core`: unit tests inline in each module — parser edge cases,
+- `pokers-core`: integration tests under `tests/` — parser edge cases,
   every hand category incl. wheel straight and tie-breakers, RNG
-  determinism, equity sanity bounds.
+  determinism, equity sanity bounds, fixed-limit betting caps, street
+  progression, showdown settlement, dealer rotation/rebuy and full-precision
+  RNG-state serialization.
 - `pokers-cli`: `tests/` integration tests over the binary.
-- `pokers-wasm`: `#[cfg(test)]` tests link the `rlib` natively — e.g.
-  `seeded_equity_is_deterministic`, `invalid_input_errors`.
+- `pokers-wasm`: `tests/` integration tests link the `rlib` natively — e.g.
+  `seeded_equity_is_deterministic`, `invalid_input_errors`, and playground
+  state round-trips.
 
-## Landing (`vitest run`, jsdom)
+## Desktop app and landing (`vitest run`, jsdom)
 
 - Component/page render tests under `src/**/__tests__/`.
 - `vitest.setup.ts` stubs `IntersectionObserver`, `matchMedia`,
   `ResizeObserver`; `src/test-stubs/next-font-google.ts` stubs fonts.
+- Desktop playground tests instantiate the real WASM module synchronously and
+  exercise the actual Rust engine rather than mocking game rules.
 - Coverage thresholds 80% (lines/functions/branches/statements) via
   `test:coverage`.
 
@@ -27,5 +32,5 @@ in both `pokers-core`/`pokers-wasm` rather than relying on snapshots.
 
 - `make ci` / `scripts/ci.sh` reproduces the full CI pipeline locally.
 - CLI smoke: `pokers --help`, `pokers equity --hero "As Ah" -n 1000`.
-- Browser smoke: `/app/equity/` with default inputs should return a
-  result without console errors.
+- Desktop smoke: launch `pokers-desktop`, run the equity tool with
+  default inputs — it should return a result without console errors.
