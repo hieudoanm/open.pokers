@@ -25,9 +25,9 @@ Know your odds before you commit your chips.
 | Surface        | Where                                                                                 | Use it for                                                                              |
 | -------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `pokers` CLI   | `crates/pokers-cli`                                                                   | Scripts, notebooks, quick terminal checks — human tables or `--json`                    |
-| `@pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
-| Desktop app    | `packages/apps/desktop/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@pokers/wasm`, bundled with Tauri 2 |
-| Landing site   | `packages/landing` → [hieudoanm.github.io/pokers](https://hieudoanm.github.io/pokers) | Marketing site only — the simulator moved to the desktop app                           |
+| `@open-pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
+| Desktop app    | `packages/apps/desktop/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@open-pokers/wasm`, bundled with Tauri 2 |
+| Landing site   | `packages/landing` → [hieudoanm.github.io/open.pokers](https://hieudoanm.github.io/open.pokers) | Marketing site only — the simulator moved to the desktop app                           |
 
 ```bash
 # CLI
@@ -35,22 +35,22 @@ cargo run --release -p pokers-cli -- equity --hero "As Ah" --board "Kh Qh 2c" -o
 cargo run --release -p pokers-cli -- evaluate "As Ks Qs Js Ts 9c 8d"
 
 # WASM (from the desktop app or any pnpm workspace consumer)
-import { equity, evaluate } from '@pokers/wasm';
+import { equity, evaluate } from '@open-pokers/wasm';
 equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n);   // JSON string or null
 ```
 
 ## Repository layout
 
 ```text
-pokers/
+open.pokers/
 ├── crates/
 │   ├── pokers-core/    # cards, evaluator, Monte Carlo equity, playground engine, seeded RNG
 │   ├── pokers-cli/     # `pokers` binary — clap subcommands equity/evaluate
-│   └── pokers-wasm/    # wasm-bindgen cdylib → pkg/ (pnpm package @pokers/wasm)
+│   └── pokers-wasm/    # wasm-bindgen cdylib → pkg/ (pnpm package @open-pokers/wasm)
 ├── packages/
 │   ├── data/cards/     # canonical PNG card faces
 │   ├── apps/desktop/tauri/ # Next.js 16 + Tauri 2 desktop app
-│   └── landing/        # Next.js 16 static export → GitHub Pages (/pokers)
+│   └── landing/        # Next.js 16 static export → GitHub Pages (/open.pokers)
 ├── docs/               # numbered design/engineering series
 ├── scripts/            # ci.sh, install-local.sh
 └── Makefile            # cargo + wasm + landing shortcuts
@@ -59,7 +59,7 @@ pokers/
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/pokers/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.pokers/master/scripts/install.sh | bash
 ```
 
 The installer downloads the rolling `latest` release binary for your platform
@@ -76,8 +76,8 @@ make ci          # fmt + clippy + tests + wasm pkg + web/desktop checks
 cargo test --workspace
 make wasm        # builds crates/pokers-wasm/pkg (needed by the desktop app)
 pnpm install
-pnpm --filter @pokers/desktop-tauri dev   # http://localhost:3400 (desktop frontend)
-pnpm --filter @pokers/landing dev       # http://localhost:3000 (marketing site)
+pnpm --filter @open-pokers/desktop-tauri dev   # http://localhost:3400 (desktop frontend)
+pnpm --filter @open-pokers/landing dev       # http://localhost:3000 (marketing site)
 ```
 
 ## Conventions

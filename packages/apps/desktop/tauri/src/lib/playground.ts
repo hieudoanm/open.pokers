@@ -6,7 +6,7 @@ import {
   playground_machine_action,
   playground_next_hand,
   playground_pot_total,
-} from '@pokers/wasm';
+} from '@open-pokers/wasm';
 
 import { parseWasm } from '@/lib/wasm';
 

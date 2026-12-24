@@ -21,8 +21,8 @@ No runtime dependencies.
 ## Install from source
 
 ```sh
-git clone https://github.com/hieudoanm/pokers
-cd pokers
+git clone https://github.com/hieudoanm/open.pokers
+cd open.pokers
 cargo build --release
 ./target/release/pokers --version
 ```

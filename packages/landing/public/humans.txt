@@ -1,6 +1,6 @@
 /* TEAM */
 Developer: hieudoanm
-Site: https://github.com/hieudoanm/pokers
+Site: https://github.com/hieudoanm/open.pokers
 
 /* SITE */
 Standards: HTML5, CSS3, TypeScript, Rust, WebAssembly

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' }
 };
 
-const GITHUB = 'https://github.com/hieudoanm/pokers';
+const GITHUB = 'https://github.com/hieudoanm/open.pokers';
 
 const FEATURES: Feature[] = [
   {
@@ -116,7 +116,7 @@ const DEMO_TERMINALS: { caption: string; lines: string[] }[] = [
 ];
 
 const INSTALL_LINES = [
-  '$ cargo install --git https://github.com/hieudoanm/pokers pokers-cli',
+  '$ cargo install --git https://github.com/hieudoanm/open.pokers pokers-cli',
   '    Installed package `pokers-cli v0.0.1`',
   '$ pokers equity --hero As,Ah --iterations 10000 --seed 7',
   'Equity    : 84.80%'
@@ -168,7 +168,7 @@ const HomePage: NextPage = () => (
         <p className="text-base-content/60 mt-6 text-center text-sm">
           Prefer a checkout? Clone and build:{' '}
           <code className="bg-base-300 rounded px-1.5 py-0.5 font-mono text-xs">
-            git clone https://github.com/hieudoanm/pokers && cd pokers && cargo
+            git clone https://github.com/hieudoanm/open.pokers && cd open.pokers && cargo
             build --release
           </code>{' '}
           — the binary lands in{' '}

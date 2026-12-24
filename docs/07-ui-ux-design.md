@@ -6,7 +6,7 @@
 | ----- | -------------------------------------------------------- |
 | `/`   | Marketing home — hero, features grid, terminal demo, CTA |
 
-The landing is statically exported; `basePath` is `/pokers` in production.
+The landing is statically exported; `basePath` is `/open.pokers` in production.
 The desktop app is also a static export and contains `/` (equity), `/evaluate`
 and `/playground`.
 

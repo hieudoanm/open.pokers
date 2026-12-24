@@ -5,7 +5,7 @@ import { EquityTool } from '@/components/EquityTool';
 
 const equityMock = vi.fn();
 
-vi.mock('@pokers/wasm', () => ({
+vi.mock('@open-pokers/wasm', () => ({
   default: vi.fn(),
   equity: (...args: unknown[]) => equityMock(...args)
 }));

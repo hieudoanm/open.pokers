@@ -7,11 +7,11 @@ engine (`pokers-core`). The same code powers these surfaces:
 
 - **`pokers` CLI** (`crates/pokers-cli`) — terminal equity estimates and hand
   evaluation, human-readable tables or `--json`.
-- **`@pokers/wasm`** (`crates/pokers-wasm`) — the engine compiled to
+- **`@open-pokers/wasm`** (`crates/pokers-wasm`) — the engine compiled to
   WebAssembly, consumed as a pnpm workspace package.
 - **Desktop app** (`packages/apps/desktop/tauri`) — Next.js static export
   wrapped by Tauri 2, hosting the equity calculator, hand evaluator and
-  fixed-limit multiplayer playground over `@pokers/wasm`.
+  fixed-limit multiplayer playground over `@open-pokers/wasm`.
 - **Landing site** (`packages/landing`) — Next.js static export on GitHub
   Pages; marketing only.
 

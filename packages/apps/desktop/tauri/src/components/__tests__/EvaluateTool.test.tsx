@@ -5,7 +5,7 @@ import { EvaluateTool } from '@/components/EvaluateTool';
 
 const evaluateMock = vi.fn();
 
-vi.mock('@pokers/wasm', () => ({
+vi.mock('@open-pokers/wasm', () => ({
   default: vi.fn(),
   evaluate: (...args: unknown[]) => evaluateMock(...args)
 }));

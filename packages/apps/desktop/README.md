@@ -2,12 +2,12 @@
 
 Native desktop apps for `pokers`. Currently one implementation:
 
-## `tauri/` — `@pokers/desktop-tauri`
+## `tauri/` — `@open-pokers/desktop-tauri`
 
 Next.js 16 static export + React 19 + Tailwind CSS 4 + daisyUI 5, packaged
 with Tauri 2. Hosts the poker tools — the equity simulator (`/`), hand
 evaluator (`/evaluate`), and fixed-limit multiplayer playground
-(`/playground`) — running the `@pokers/wasm` WebAssembly bindings over
+(`/playground`) — running the `@open-pokers/wasm` WebAssembly bindings over
 `pokers-core`. All simulation and game logic runs locally in the webview;
 nothing is uploaded.
 

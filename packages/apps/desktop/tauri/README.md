@@ -1,8 +1,8 @@
-# @pokers/desktop-tauri
+# @open-pokers/desktop-tauri
 
 pokers desktop app — a native Tauri 2 shell around the equity calculator,
 hand evaluator, and fixed-limit multiplayer playground. Next.js 16 static
-export + React 19 + Tailwind CSS 4 + daisyUI 5, powered by the `@pokers/wasm`
+export + React 19 + Tailwind CSS 4 + daisyUI 5, powered by the `@open-pokers/wasm`
 WebAssembly bindings: all simulation and game logic runs locally in the
 webview, nothing is uploaded.
 

@@ -3,14 +3,14 @@
 ## Landing → GitHub Pages
 
 - `packages/landing` builds a static export (`output: "export"`) into
-  `out/`; `basePath`/`assetPrefix` are `/pokers` in production
+  `out/`; `basePath`/`assetPrefix` are `/open.pokers` in production
   (`NODE_ENV=production`), empty in dev.
 - CI job `landing-build` (ubuntu): pnpm install → landing
   typecheck/lint/test/build → `actions/upload-pages-artifact`
   (`packages/landing/out`).
 - CI job `landing-deploy`: `actions/deploy-pages` on `master` pushes,
   `github-pages` environment.
-- Live URL: <https://hieudoanm.github.io/pokers/> (marketing only; the
+- Live URL: <https://hieudoanm.github.io/open.pokers/> (marketing only; the
   equity tool ships in the desktop app).
 
 ## CLI / WASM

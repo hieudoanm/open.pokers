@@ -1,7 +1,7 @@
 # AGENTS.md — packages/landing
 
 Next.js marketing site for `pokers` → GitHub Pages
-(`https://hieudoanm.github.io/pokers/`). The equity calculator lives in the
+(`https://hieudoanm.github.io/open.pokers/`). The equity calculator lives in the
 desktop app (`packages/apps/desktop/tauri`), not here.
 
 ## Commands
@@ -31,7 +31,7 @@ marketing copy.
 - No poker computation or WASM here — that lives in
   `packages/apps/desktop/tauri`. Do not reintroduce tool routes.
 - DaisyUI 5 component classes; Tailwind 4 utilities; `react-icons/pi`.
-- `output: "export"` must stay; `basePath`/`assetPrefix` are `/pokers` in
+- `output: "export"` must stay; `basePath`/`assetPrefix` are `/open.pokers` in
   production only (`next.config.ts` keys off `NODE_ENV`).
 - Vitest coverage thresholds are 80% across the board
   (`vitest.config.ts`) — keep tests alongside new components.

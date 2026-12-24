@@ -8,7 +8,7 @@ describe('Footer', () => {
       <Footer
         name="pokers"
         tagline="Monte Carlo poker equity"
-        githubUrl="https://github.com/hieudoanm/pokers"
+        githubUrl="https://github.com/hieudoanm/open.pokers"
       />
     );
     expect(
@@ -17,11 +17,11 @@ describe('Footer', () => {
     expect(screen.getByText('Monte Carlo poker equity')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/pokers'
+      'https://github.com/hieudoanm/open.pokers'
     );
     expect(screen.getByRole('link', { name: 'README' })).toHaveAttribute(
       'href',
-      'https://github.com/hieudoanm/pokers#readme'
+      'https://github.com/hieudoanm/open.pokers#readme'
     );
   });
 });

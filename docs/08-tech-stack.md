@@ -13,4 +13,4 @@
 | Quality       | `cargo fmt` (style_edition 2024), `clippy -D warnings`, ESLint 10, Prettier 3         |
 | Git hooks     | husky 9 + lint-staged + commitlint (Conventional Commits)                             |
 | CI            | GitHub Actions — rust-quality/audit, cli-build matrix + release, landing-build/deploy |
-| Deploy        | GitHub Pages, `basePath: /pokers`                                                     |
+| Deploy        | GitHub Pages, `basePath: /open.pokers`                                                     |

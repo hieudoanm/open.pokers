@@ -3,7 +3,7 @@
 pokers desktop app: Next.js 16 + React 19 + Tailwind CSS 4 + daisyUI 5 static
 export, packaged with Tauri 2. The equity calculator, hand evaluator, and
 fixed-limit playground (`src/components/{EquityTool,EvaluateTool,PlaygroundTool}.tsx`)
-run the `@pokers/wasm` bindings — all poker and game logic stays in
+run the `@open-pokers/wasm` bindings — all poker and game logic stays in
 `pokers-core`.
 
 ## Commands

@@ -6,7 +6,7 @@
 #   ./scripts/install.sh --desktop  # Pokers.app -> /Applications (macOS only)
 set -euo pipefail
 
-REPO="hieudoanm/pokers"
+REPO="hieudoanm/open.pokers"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 MODE="${POKERS_MODE:-cli}"
 
@@ -82,8 +82,8 @@ fi
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR" "$TMP_BIN"' EXIT
 cd "$TMP_DIR"
-git clone --depth 1 "https://github.com/${REPO}.git" pokers
-cd pokers
+git clone --depth 1 "https://github.com/${REPO}.git" open.pokers
+cd open.pokers
 cargo build --release
 mkdir -p "$INSTALL_DIR"
 install -m 0755 target/release/pokers "$INSTALL_DIR/pokers"

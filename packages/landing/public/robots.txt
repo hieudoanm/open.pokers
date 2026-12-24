@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/pokers/sitemap.xml
+Sitemap: https://hieudoanm.github.io/open.pokers/sitemap.xml

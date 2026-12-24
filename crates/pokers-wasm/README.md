@@ -1,7 +1,7 @@
 # pokers-wasm
 
 WebAssembly bindings for `pokers-core`, consumed by the desktop app through
-the pnpm package `@pokers/wasm` (`workspace:*`). `crate-type = ["cdylib",
+the pnpm package `@open-pokers/wasm` (`workspace:*`). `crate-type = ["cdylib",
 "rlib"]` — `cdylib` for the wasm artifact, `rlib` so Rust consumers and tests
 can link it natively.
 
@@ -16,7 +16,7 @@ import {
   evaluate,
   playground_action,
   playground_create,
-} from '@pokers/wasm';
+} from '@open-pokers/wasm';
 
 equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n); // EquityResult JSON or null
 evaluate('As Ks Qs Js Ts 9c 8d');          // HandValue JSON or null
@@ -49,7 +49,7 @@ a decimal string so JavaScript does not lose 64-bit precision.
 ## Build
 
 ```bash
-make -C crates/pokers-wasm build-wasm   # or: pnpm --filter @pokers/wasm build:wasm
+make -C crates/pokers-wasm build-wasm   # or: pnpm --filter @open-pokers/wasm build:wasm
 ```
 
 Requires the `wasm32-unknown-unknown` Rust target (declared in

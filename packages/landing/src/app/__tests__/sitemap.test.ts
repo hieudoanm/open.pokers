@@ -6,6 +6,6 @@ describe('sitemap', () => {
   it('returns only the site root', () => {
     const entries: MetadataRoute.Sitemap = sitemap();
     const urls = entries.map((entry) => entry.url);
-    expect(urls).toEqual(['https://hieudoanm.github.io/pokers/']);
+    expect(urls).toEqual(['https://hieudoanm.github.io/open.pokers/']);
   });
 });

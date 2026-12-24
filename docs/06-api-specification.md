@@ -16,7 +16,7 @@ pokers evaluate <cards>
 - `evaluate`: positional 5–7 cards → prints category, tiebreakers, score.
 - Exit codes: `0` success, non-zero on invalid input/IO errors.
 
-## WASM — `@pokers/wasm`
+## WASM — `@open-pokers/wasm`
 
 ```ts
 equity(hero: string, board: string, opponents: number,

@@ -7,7 +7,7 @@ and WASM packages are thin adapters over it.
 | ------------------------------ | --------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`pokers-core/`](pokers-core/) | `pokers-core` (lib `poker`) | library           | Cards, deck parsing, seven-card hand evaluation (`evaluate_five`/`evaluate_best`), Monte Carlo equity (`simulate_equity`), fixed-limit playground engine (`game.rs`), deterministic `Rng` |
 | [`pokers-cli/`](pokers-cli/)   | `pokers-cli`                | binary            | `pokers` CLI: `equity` and `evaluate` subcommands, human tables or `--json`                                                                    |
-| [`pokers-wasm/`](pokers-wasm/) | `pokers-wasm`               | `cdylib` + `rlib` | `wasm-bindgen` exports `equity()`/`evaluate()` and `playground_*()` returning JSON strings; consumed by `packages/apps/desktop/tauri` via pnpm `@pokers/wasm`       |
+| [`pokers-wasm/`](pokers-wasm/) | `pokers-wasm`               | `cdylib` + `rlib` | `wasm-bindgen` exports `equity()`/`evaluate()` and `playground_*()` returning JSON strings; consumed by `packages/apps/desktop/tauri` via pnpm `@open-pokers/wasm`       |
 
 ## Dependency direction
 

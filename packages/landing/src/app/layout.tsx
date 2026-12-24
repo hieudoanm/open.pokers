@@ -9,16 +9,16 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('pokers-th
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/pokers';
-const BASE = process.env.NODE_ENV === 'production' ? '/pokers' : '';
+const GITHUB = 'https://github.com/hieudoanm/open.pokers';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.pokers' : '';
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/pokers/logo.svg' : '/favicon.svg';
+  process.env.NODE_ENV === 'production' ? '/open.pokers/logo.svg' : '/favicon.svg';
 
 const DESCRIPTION =
   'Evaluate Texas hold’em hands and estimate showdown equity with a deterministic 10,000-run Monte Carlo engine in Rust — CLI and desktop app.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/pokers/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.pokers/'),
   title: {
     default: 'pokers — Monte Carlo poker equity',
     template: '%s — pokers'
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     'Rust',
     'CLI'
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/pokers' }],
+  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/open.pokers' }],
   category: 'software',
   openGraph: {
     siteName: 'pokers',
     type: 'website',
     title: 'pokers — Monte Carlo poker equity',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/pokers/',
+    url: 'https://hieudoanm.github.io/open.pokers/',
     images: ['/og/og.png']
   },
   twitter: { card: 'summary_large_image', images: ['/og/og.png'] },
@@ -55,7 +55,7 @@ const JSON_LD = {
     {
       '@type': 'WebSite',
       name: 'pokers',
-      url: 'https://hieudoanm.github.io/pokers/',
+      url: 'https://hieudoanm.github.io/open.pokers/',
       description: DESCRIPTION
     },
     {
@@ -63,7 +63,7 @@ const JSON_LD = {
       name: 'pokers',
       applicationCategory: 'DeveloperApplication',
       description: DESCRIPTION,
-      url: 'https://hieudoanm.github.io/pokers/',
+      url: 'https://hieudoanm.github.io/open.pokers/',
       codeRepository: GITHUB,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
     }

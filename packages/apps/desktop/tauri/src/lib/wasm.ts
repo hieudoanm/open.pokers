@@ -1,4 +1,4 @@
-import init from '@pokers/wasm';
+import init from '@open-pokers/wasm';
 
 export interface HandCategoryCount {
   category: string;

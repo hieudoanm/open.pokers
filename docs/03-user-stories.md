@@ -20,7 +20,7 @@
 
 ## Library consumer (web app author)
 
-- "As a web developer, I want `import { equity } from '@pokers/wasm'` to
+- "As a web developer, I want `import { equity } from '@open-pokers/wasm'` to
   return a JSON string I can parse, so I can embed equity estimates in my
   own app with zero backend."
 

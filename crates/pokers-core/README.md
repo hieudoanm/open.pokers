@@ -2,7 +2,7 @@
 
 Poker hand evaluation, Monte Carlo equity simulation, and the fixed-limit
 multiplayer playground engine — the engine behind the `pokers` CLI, the
-`@pokers/wasm` bindings, and the desktop app. Package `pokers-core`, lib name
+`@open-pokers/wasm` bindings, and the desktop app. Package `pokers-core`, lib name
 `poker`. No CLI or browser concerns live here.
 
 ## What it does

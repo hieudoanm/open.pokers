@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
-import { initSync } from '@pokers/wasm';
+import { initSync } from '@open-pokers/wasm';
 
 import {
   availableActions,
@@ -16,7 +16,7 @@ import type { GameState } from '@/lib/playground';
 
 initSync({
   module: readFileSync(
-    join(process.cwd(), 'node_modules/@pokers/wasm/pkg/pokers_wasm_bg.wasm')
+    join(process.cwd(), 'node_modules/@open-pokers/wasm/pkg/pokers_wasm_bg.wasm')
   ),
 });
 

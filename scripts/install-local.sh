@@ -31,7 +31,7 @@ if [ "$MODE" = desktop ]; then
     exit 1
   }
   pnpm install --frozen-lockfile
-  pnpm --filter @pokers/desktop-tauri tauri:build
+  pnpm --filter @open-pokers/desktop-tauri tauri:build
   APP_BUNDLE="packages/apps/desktop/tauri/src-tauri/target/release/bundle/macos/Pokers.app"
   DMG="$(ls packages/apps/desktop/tauri/src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -n 1 || true)"
   if [ -d "$APP_BUNDLE" ]; then

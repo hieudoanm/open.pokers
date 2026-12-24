@@ -1,6 +1,6 @@
 'use client';
 
-import { equity } from '@pokers/wasm';
+import { equity } from '@open-pokers/wasm';
 import { useState } from 'react';
 import type { FC, FormEvent } from 'react';
 import { PiCards, PiPlay, PiShuffle } from 'react-icons/pi';

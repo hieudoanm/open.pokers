@@ -214,7 +214,7 @@ importers:
 
   packages/apps/desktop/tauri:
     dependencies:
-      '@pokers/wasm':
+      '@open-pokers/wasm':
         specifier: workspace:*
         version: link:../../../../crates/pokers-wasm
       next:

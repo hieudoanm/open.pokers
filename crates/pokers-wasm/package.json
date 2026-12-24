@@ -1,5 +1,5 @@
 {
-  "name": "@pokers/wasm",
+  "name": "@open-pokers/wasm",
   "version": "0.0.1",
   "description": "pokers - WebAssembly bindings for pokers-core",
   "types": "./pkg/pokers_wasm.d.ts",
