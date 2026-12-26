@@ -6,6 +6,14 @@ module, and a desktop app.
 
 Know your odds before you commit your chips.
 
+## Screenshots
+
+![Pokers demo — Monte Carlo equity simulation and the fixed-limit playground](assets/demo/pokers-demo.gif)
+
+| Equity calculator | Playground |
+| --- | --- |
+| ![Monte Carlo equity calculator — made-hand distribution and win rates](assets/demo/equity.png) | ![Fixed-limit playground against computer players](assets/demo/playground.png) |
+
 ## What it does
 
 - **Texas hold'em equity** — Monte Carlo simulation of win / tie / loss and
