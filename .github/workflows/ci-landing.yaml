@@ -68,7 +68,7 @@ jobs:
         run: pnpm --filter @open-pokers/landing lint
 
       - name: Test
-        run: pnpm --filter @open-pokers/landing test
+        run: pnpm --filter @open-pokers/landing test:coverage
 
       - name: Build static export
         run: pnpm --filter @open-pokers/landing build
