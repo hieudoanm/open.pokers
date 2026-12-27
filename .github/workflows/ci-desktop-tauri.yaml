@@ -1,4 +1,4 @@
-name: CI / Desktop
+name: CI / Desktop Tauri
 
 permissions:
   contents: read
@@ -10,7 +10,7 @@ on:
       - 'packages/apps/desktop/**'
       - 'packages/data/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop.yaml'
+      - '.github/workflows/ci-desktop-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -24,7 +24,7 @@ on:
       - 'packages/apps/desktop/**'
       - 'packages/data/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop.yaml'
+      - '.github/workflows/ci-desktop-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
