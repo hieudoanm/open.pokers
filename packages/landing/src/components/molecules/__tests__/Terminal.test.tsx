@@ -27,7 +27,7 @@ describe('Terminal', () => {
       <Terminal
         lines={[
           '$ cmd --flag "a string" https://example.com',
-          'Error: something failed'
+          'Error: something failed',
         ]}
       />
     );

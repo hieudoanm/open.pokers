@@ -5,7 +5,7 @@ import Features from '../Features';
 
 const features = [
   { title: 'Fast', body: 'Written in Rust.', icon: PiTerminal },
-  { title: 'Local', body: 'No cloud.', icon: PiTerminal }
+  { title: 'Local', body: 'No cloud.', icon: PiTerminal },
 ];
 
 describe('Features', () => {

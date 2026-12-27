@@ -8,8 +8,8 @@ const base = {
   primary: { label: 'Simulate', href: '/app/' },
   stats: [
     { value: '10k', label: 'iterations' },
-    { value: '1', label: 'binary' }
-  ]
+    { value: '1', label: 'binary' },
+  ],
 };
 
 describe('Hero', () => {

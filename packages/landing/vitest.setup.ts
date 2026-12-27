@@ -21,8 +21,8 @@ class MockIntersectionObserver implements IntersectionObserver {
           boundingClientRect: target.getBoundingClientRect(),
           intersectionRect: target.getBoundingClientRect(),
           rootBounds: null,
-          time: 0
-        } as IntersectionObserverEntry
+          time: 0,
+        } as IntersectionObserverEntry,
       ],
       this as unknown as IntersectionObserver
     );
@@ -49,7 +49,7 @@ if (!globalThis.matchMedia) {
     removeListener: vi.fn(),
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn()
+    dispatchEvent: vi.fn(),
   })) as typeof window.matchMedia;
 }
 

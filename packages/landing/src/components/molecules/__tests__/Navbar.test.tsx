@@ -4,7 +4,7 @@ import Navbar from '../Navbar';
 
 const links = [
   { label: 'Features', href: '/#features' },
-  { label: 'Docs', href: 'https://example.com/docs' }
+  { label: 'Docs', href: 'https://example.com/docs' },
 ];
 
 const groups = [
@@ -12,9 +12,9 @@ const groups = [
     label: 'Guides',
     items: [
       { label: 'Install', href: '/docs/getting-started/installation/' },
-      { label: 'Equity', href: '/docs/equity/' }
-    ]
-  }
+      { label: 'Equity', href: '/docs/equity/' },
+    ],
+  },
 ];
 
 describe('Navbar', () => {

@@ -7,7 +7,7 @@ describe('pages', () => {
     render(<HomePage />);
     expect(
       screen.getByRole('heading', {
-        name: 'Poker equity, simulated locally.'
+        name: 'Poker equity, simulated locally.',
       })
     ).toBeInTheDocument();
     expect(

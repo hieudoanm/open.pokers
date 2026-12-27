@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import ThemeToggle, {
   DARK_THEME,
   LIGHT_THEME,
-  THEME_STORAGE_KEY
+  THEME_STORAGE_KEY,
 } from '../ThemeToggle';
 
 describe('ThemeToggle', () => {

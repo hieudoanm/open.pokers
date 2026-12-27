@@ -5,7 +5,7 @@ import CTA from '../CTA';
 const base = {
   title: 'Ready to simulate?',
   description: 'Run equity locally.',
-  primary: { label: 'Get started', href: '/app/' }
+  primary: { label: 'Get started', href: '/app/' },
 };
 
 describe('CTA', () => {
@@ -26,7 +26,7 @@ describe('CTA', () => {
         primary={{
           label: 'GitHub',
           href: 'https://github.com/x',
-          external: true
+          external: true,
         }}
       />
     );
