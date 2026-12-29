@@ -10,7 +10,7 @@ on:
       - 'packages/apps/desktop/**'
       - 'packages/data/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -24,7 +24,7 @@ on:
       - 'packages/apps/desktop/**'
       - 'packages/data/**'
       - 'crates/**'
-      - '.github/workflows/ci-desktop-tauri.yaml'
+      - '.github/workflows/ci-cross-tauri.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -70,26 +70,26 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm typecheck
 
       - name: Lint
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm lint
 
       - name: Test with coverage
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm test:coverage
 
       - name: Build web export
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm build
 
       - name: Upload web export artifact
         uses: actions/upload-artifact@v7.0.2
         with:
           name: desktop-web-export
-          path: packages/apps/desktop/tauri/out
+          path: packages/apps/cross/tauri/out
           if-no-files-found: error
           retention-days: 7
 
@@ -98,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/apps/desktop/tauri/src-tauri
+        working-directory: packages/apps/cross/tauri/src-tauri
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -166,7 +166,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build Pokers.app + DMG
-        working-directory: packages/apps/desktop/tauri
+        working-directory: packages/apps/cross/tauri
         run: pnpm tauri:build
 
       - name: Upload DMG artifact
@@ -174,7 +174,7 @@ jobs:
         with:
           name: pokers-macos-arm64
           path: |
-            packages/apps/desktop/tauri/src-tauri/target/release/bundle/dmg/*.dmg
-            packages/apps/desktop/tauri/src-tauri/target/release/bundle/macos/*.app
+            packages/apps/cross/tauri/src-tauri/target/release/bundle/dmg/*.dmg
+            packages/apps/cross/tauri/src-tauri/target/release/bundle/macos/*.app
           if-no-files-found: error
           retention-days: 7

@@ -38,7 +38,7 @@ hand_categories: [{category, count, rate}]`.
 ## WASM boundary types
 
 `EvaluationResult`/`HandValue` JSON: `{category, tiebreakers, score}` —
-mirrored in `packages/apps/desktop/tauri/src/lib/wasm.ts`.
+mirrored in `packages/apps/cross/tauri/src/lib/wasm.ts`.
 
 ## Playground game state
 

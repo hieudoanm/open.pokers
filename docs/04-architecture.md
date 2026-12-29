@@ -9,7 +9,7 @@ pokers-core  (pure Rust: card, evaluate, rng, simulation, game)
  pokers-cli   pokers-wasm ──wasm-bindgen──▶ pkg/ ──▶ @open-pokers/wasm (pnpm)
                                                      │
                                                      ▼
-                                    packages/apps/desktop/tauri
+                                    packages/apps/cross/tauri
                                     (Next.js static export + Tauri)
 ```
 
@@ -23,7 +23,7 @@ pokers-core  (pure Rust: card, evaluate, rng, simulation, game)
   out (`null` on invalid input). `seed < 0` maps to time-based entropy. It
   exposes both the equity/evaluation APIs and stateless `playground_*` game
   transitions.
-- **`packages/apps/desktop/tauri`** loads `@open-pokers/wasm` once via
+- **`packages/apps/cross/tauri`** loads `@open-pokers/wasm` once via
   `ensureWasm()` (`src/lib/wasm.ts`), wraps tools in `WasmGate`, and renders
   results with React state inside the Tauri webview. `src/lib/playground.ts`
   is only a casing/serialization adapter around the core game state machine.

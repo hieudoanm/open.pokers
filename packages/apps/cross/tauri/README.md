@@ -1,4 +1,4 @@
-# @open-pokers/desktop-tauri
+# @open-pokers/tauri
 
 pokers desktop app — a native Tauri 2 shell around the equity calculator,
 hand evaluator, and fixed-limit multiplayer playground. Next.js 16 static

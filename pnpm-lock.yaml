@@ -212,7 +212,7 @@ importers:
 
   crates/pokers-wasm: {}
 
-  packages/apps/desktop/tauri:
+  packages/apps/cross/tauri:
     dependencies:
       '@open-pokers/wasm':
         specifier: workspace:*

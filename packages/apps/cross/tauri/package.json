@@ -1,5 +1,5 @@
 {
-  "name": "@open-pokers/desktop-tauri",
+  "name": "@open-pokers/tauri",
   "version": "0.0.1",
   "private": true,
   "type": "module",

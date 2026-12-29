@@ -32,25 +32,25 @@ echo "== web test =="
 pnpm test
 
 echo "== desktop coverage =="
-pnpm -C packages/apps/desktop/tauri test:coverage
+pnpm -C packages/apps/cross/tauri test:coverage
 
 echo "== web static builds =="
 pnpm build
 
 echo "== tauri shell fmt =="
-cargo fmt --manifest-path packages/apps/desktop/tauri/src-tauri/Cargo.toml --check
+cargo fmt --manifest-path packages/apps/cross/tauri/src-tauri/Cargo.toml --check
 
 echo "== tauri shell clippy =="
-cargo clippy --manifest-path packages/apps/desktop/tauri/src-tauri/Cargo.toml --all-targets -- -D warnings
+cargo clippy --manifest-path packages/apps/cross/tauri/src-tauri/Cargo.toml --all-targets -- -D warnings
 
 echo "== tauri shell test =="
-cargo test --manifest-path packages/apps/desktop/tauri/src-tauri/Cargo.toml --lib
+cargo test --manifest-path packages/apps/cross/tauri/src-tauri/Cargo.toml --lib
 
 echo "== tauri shell coverage =="
-cargo llvm-cov --manifest-path packages/apps/desktop/tauri/src-tauri/Cargo.toml --lib --summary-only \
+cargo llvm-cov --manifest-path packages/apps/cross/tauri/src-tauri/Cargo.toml --lib --summary-only \
   --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80
 
 echo "== tauri shell check =="
-cargo check --manifest-path packages/apps/desktop/tauri/src-tauri/Cargo.toml
+cargo check --manifest-path packages/apps/cross/tauri/src-tauri/Cargo.toml
 
 echo "ci.sh: all checks passed"

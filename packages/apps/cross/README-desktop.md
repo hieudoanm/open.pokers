@@ -2,7 +2,7 @@
 
 Native desktop apps for `pokers`. Currently one implementation:
 
-## `tauri/` — `@open-pokers/desktop-tauri`
+## `tauri/` — `@open-pokers/tauri`
 
 Next.js 16 static export + React 19 + Tailwind CSS 4 + daisyUI 5, packaged
 with Tauri 2. Hosts the poker tools — the equity simulator (`/`), hand
@@ -12,7 +12,7 @@ evaluator (`/evaluate`), and fixed-limit multiplayer playground
 nothing is uploaded.
 
 ```bash
-cd packages/apps/desktop/tauri
+cd packages/apps/cross/tauri
 pnpm install
 pnpm dev          # Next.js dev server on :3400
 pnpm tauri:dev    # run the desktop app

@@ -2,7 +2,7 @@
 
 Next.js marketing site for `pokers` → GitHub Pages
 (`https://hieudoanm.github.io/open.pokers/`). The equity calculator lives in the
-desktop app (`packages/apps/desktop/tauri`), not here.
+desktop app (`packages/apps/cross/tauri`), not here.
 
 ## Commands
 
@@ -29,7 +29,7 @@ marketing copy.
 
 - Arrow functions only; `FC` type for components; `@/*` path alias.
 - No poker computation or WASM here — that lives in
-  `packages/apps/desktop/tauri`. Do not reintroduce tool routes.
+  `packages/apps/cross/tauri`. Do not reintroduce tool routes.
 - DaisyUI 5 component classes; Tailwind 4 utilities; `react-icons/pi`.
 - `output: "export"` must stay; `basePath`/`assetPrefix` are `/open.pokers` in
   production only (`next.config.ts` keys off `NODE_ENV`).

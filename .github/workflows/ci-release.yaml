@@ -48,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sha="${{ github.sha }}"
-          run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-desktop-tauri.yaml/runs?head_sha=${sha}&per_page=20" \
+          run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-cross-tauri.yaml/runs?head_sha=${sha}&per_page=20" \
             --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
           if [ -z "$run_id" ]; then
             echo "No successful ci-desktop run for ${sha}; skipping desktop assets" >&2

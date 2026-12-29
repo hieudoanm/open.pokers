@@ -10,7 +10,7 @@ The landing is statically exported; `basePath` is `/open.pokers` in production.
 The desktop app is also a static export and contains `/` (equity), `/evaluate`
 and `/playground`.
 
-## Equity tool (desktop app, `packages/apps/desktop/tauri`)
+## Equity tool (desktop app, `packages/apps/cross/tauri`)
 
 - `WasmGate` wraps the tool: spinner while `ensureWasm()` loads the module,
   error alert on failure.

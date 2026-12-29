@@ -9,7 +9,7 @@
   players, pot settlement and serializable deterministic state.
 - `pokers-wasm`: `equity()`/`evaluate()` and `playground_*()` exports,
   JSON-string contract, entropy seeding for `seed < 0`.
-- `packages/apps/desktop/tauri`: equity calculator, hand evaluator and
+- `packages/apps/cross/tauri`: equity calculator, hand evaluator and
   playground with `WasmGate`, Next.js static export + Tauri 2 shell.
 - `packages/landing`: marketing home, sitemap, static export config.
 - Repo scaffolding: pnpm+turbo workspace, husky/commitlint/lint-staged,

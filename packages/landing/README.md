@@ -4,7 +4,7 @@ Static marketing site for
 [pokers](https://github.com/hieudoanm/open.pokers) — Monte Carlo Texas hold'em
 equity simulation in Rust. Next.js 16 static export + Tailwind CSS v4 +
 DaisyUI 5. The equity calculator itself lives in the desktop app
-(`packages/apps/desktop/tauri`).
+(`packages/apps/cross/tauri`).
 
 Deployed to GitHub Pages at <https://hieudoanm.github.io/open.pokers/>.
 
@@ -33,7 +33,7 @@ pnpm run test:coverage
   or API routes.
 - `basePath` and `assetPrefix` are `/open.pokers` in production only.
 - No poker computation lives here — the equity simulator is in
-  `packages/apps/desktop/tauri` and calls `@open-pokers/wasm` directly.
+  `packages/apps/cross/tauri` and calls `@open-pokers/wasm` directly.
 - Vitest coverage thresholds are 80% across statements, branches, functions
   and lines.
 

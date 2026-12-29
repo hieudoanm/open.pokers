@@ -1,7 +1,7 @@
 # pokers-wasm — Agent Guide
 
 WebAssembly bindings for `pokers-core`, consumed by
-`packages/apps/desktop/tauri` via the pnpm package `@open-pokers/wasm`
+`packages/apps/cross/tauri` via the pnpm package `@open-pokers/wasm`
 (`workspace:*`). See the workspace [`README.md`](../../README.md) and
 [`AGENTS.md`](../../AGENTS.md).
 

@@ -34,7 +34,7 @@ Know your odds before you commit your chips.
 | -------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `pokers` CLI   | `crates/pokers-cli`                                                                   | Scripts, notebooks, quick terminal checks — human tables or `--json`                    |
 | `@open-pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
-| Desktop app    | `packages/apps/desktop/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@open-pokers/wasm`, bundled with Tauri 2 |
+| Desktop app    | `packages/apps/cross/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@open-pokers/wasm`, bundled with Tauri 2 |
 | Landing site   | `packages/landing` → [hieudoanm.github.io/open.pokers](https://hieudoanm.github.io/open.pokers) | Marketing site only — the simulator moved to the desktop app                           |
 
 ```bash
@@ -57,7 +57,7 @@ open.pokers/
 │   └── pokers-wasm/    # wasm-bindgen cdylib → pkg/ (pnpm package @open-pokers/wasm)
 ├── packages/
 │   ├── data/cards/     # canonical PNG card faces
-│   ├── apps/desktop/tauri/ # Next.js 16 + Tauri 2 desktop app
+│   ├── apps/cross/tauri/ # Next.js 16 + Tauri 2 desktop app
 │   └── landing/        # Next.js 16 static export → GitHub Pages (/open.pokers)
 ├── docs/               # numbered design/engineering series
 ├── scripts/            # ci.sh, install-local.sh
@@ -84,7 +84,7 @@ make ci          # fmt + clippy + tests + wasm pkg + web/desktop checks
 cargo test --workspace
 make wasm        # builds crates/pokers-wasm/pkg (needed by the desktop app)
 pnpm install
-pnpm --filter @open-pokers/desktop-tauri dev   # http://localhost:3400 (desktop frontend)
+pnpm --filter @open-pokers/tauri dev   # http://localhost:3400 (desktop frontend)
 pnpm --filter @open-pokers/landing dev       # http://localhost:3000 (marketing site)
 ```
 
@@ -94,7 +94,7 @@ pnpm --filter @open-pokers/landing dev       # http://localhost:3000 (marketing 
 - `pokers-core` owns all logic — CLI and WASM are thin adapters.
 - WASM exports return `serde_json` strings (or `null` on invalid input);
   `seed = -1` means time-based entropy.
-- The desktop app (`packages/apps/desktop/tauri`) is a static Next.js
+- The desktop app (`packages/apps/cross/tauri`) is a static Next.js
   export wrapped by Tauri 2; all simulation and playground logic runs
   client-side via the WASM module. The TypeScript playground adapter only
   converts state casing/serialization — game rules stay in `pokers-core`.
