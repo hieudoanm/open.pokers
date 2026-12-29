@@ -1,4 +1,4 @@
-# packages/apps/desktop
+# packages/apps/cross
 
 Native desktop apps for `pokers`. Currently one implementation:
 
