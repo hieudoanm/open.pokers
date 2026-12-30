@@ -19,6 +19,7 @@ pnpm test:coverage
 pnpm tauri:dev    # desktop shell
 pnpm tauri:build  # desktop bundles
 pnpm sync:cards   # copy packages/data/cards -> public/cards/
+pnpm e2e:screenshots  # capture production screenshots into screenshots/ (run `pnpm build` first)
 ```
 
 Rust shell checks: `cd src-tauri && cargo test`, `cargo check`,
