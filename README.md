@@ -47,23 +47,6 @@ import { equity, evaluate } from '@open-pokers/wasm';
 equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n);   // JSON string or null
 ```
 
-## Repository layout
-
-```text
-open.pokers/
-├── crates/
-│   ├── pokers-core/    # cards, evaluator, Monte Carlo equity, playground engine, seeded RNG
-│   ├── pokers-cli/     # `pokers` binary — clap subcommands equity/evaluate
-│   └── pokers-wasm/    # wasm-bindgen cdylib → pkg/ (pnpm package @open-pokers/wasm)
-├── packages/
-│   ├── data/cards/     # canonical PNG card faces
-│   ├── apps/cross/tauri/ # Next.js 16 + Tauri 2 desktop app
-│   └── landing/        # Next.js 16 static export → GitHub Pages (/open.pokers)
-├── docs/               # numbered design/engineering series
-├── scripts/            # ci.sh, install-local.sh
-└── Makefile            # cargo + wasm + landing shortcuts
-```
-
 ## Install
 
 ```bash
@@ -87,18 +70,6 @@ pnpm install
 pnpm --filter @open-pokers/tauri dev   # http://localhost:3400 (desktop frontend)
 pnpm --filter @open-pokers/landing dev       # http://localhost:3000 (marketing site)
 ```
-
-## Conventions
-
-- Rust 2021 workspace; `cargo fmt` + `clippy -D warnings` must stay clean.
-- `pokers-core` owns all logic — CLI and WASM are thin adapters.
-- WASM exports return `serde_json` strings (or `null` on invalid input);
-  `seed = -1` means time-based entropy.
-- The desktop app (`packages/apps/cross/tauri`) is a static Next.js
-  export wrapped by Tauri 2; all simulation and playground logic runs
-  client-side via the WASM module. The TypeScript playground adapter only
-  converts state casing/serialization — game rules stay in `pokers-core`.
-- Conventional Commits enforced by commitlint + husky/lint-staged.
 
 ## License
 
