@@ -57,16 +57,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        run: pnpm --filter @open-pokers/landing typecheck
+        run: pnpm --filter @open.pokers/landing typecheck
 
       - name: Lint
-        run: pnpm --filter @open-pokers/landing lint
+        run: pnpm --filter @open.pokers/landing lint
 
       - name: Test
-        run: pnpm --filter @open-pokers/landing test:coverage
+        run: pnpm --filter @open.pokers/landing test:coverage
 
       - name: Build static export
-        run: pnpm --filter @open-pokers/landing build
+        run: pnpm --filter @open.pokers/landing build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.1

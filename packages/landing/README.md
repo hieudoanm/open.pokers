@@ -1,4 +1,4 @@
-# @open-pokers/landing
+# @open.pokers/landing
 
 Static marketing site for
 [pokers](https://github.com/hieudoanm/open.pokers) — Monte Carlo Texas hold'em
@@ -33,7 +33,7 @@ pnpm run test:coverage
   or API routes.
 - `basePath` and `assetPrefix` are `/open.pokers` in production only.
 - No poker computation lives here — the equity simulator is in
-  `packages/apps/cross/tauri` and calls `@open-pokers/wasm` directly.
+  `packages/apps/cross/tauri` and calls `@open.pokers/wasm` directly.
 - Vitest coverage thresholds are 80% across statements, branches, functions
   and lines.
 

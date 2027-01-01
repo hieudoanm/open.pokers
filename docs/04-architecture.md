@@ -6,7 +6,7 @@
 pokers-core  (pure Rust: card, evaluate, rng, simulation, game)
     ▲          ▲
     │          │
- pokers-cli   pokers-wasm ──wasm-bindgen──▶ pkg/ ──▶ @open-pokers/wasm (pnpm)
+ pokers-cli   pokers-wasm ──wasm-bindgen──▶ pkg/ ──▶ @open.pokers/wasm (pnpm)
                                                      │
                                                      ▼
                                     packages/apps/cross/tauri
@@ -23,7 +23,7 @@ pokers-core  (pure Rust: card, evaluate, rng, simulation, game)
   out (`null` on invalid input). `seed < 0` maps to time-based entropy. It
   exposes both the equity/evaluation APIs and stateless `playground_*` game
   transitions.
-- **`packages/apps/cross/tauri`** loads `@open-pokers/wasm` once via
+- **`packages/apps/cross/tauri`** loads `@open.pokers/wasm` once via
   `ensureWasm()` (`src/lib/wasm.ts`), wraps tools in `WasmGate`, and renders
   results with React state inside the Tauri webview. `src/lib/playground.ts`
   is only a casing/serialization adapter around the core game state machine.
@@ -48,7 +48,7 @@ pokers-core  (pure Rust: card, evaluate, rng, simulation, game)
    hidden global table state in WASM.
 4. **Build chain**: `make build-wasm` → `cargo build --release --target
    wasm32-unknown-unknown` + `wasm-bindgen --target web` → `pkg/` →
-   consumed by pnpm workspace as `@open-pokers/wasm`.
+   consumed by pnpm workspace as `@open.pokers/wasm`.
 
 ## Determinism
 

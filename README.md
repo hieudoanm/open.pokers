@@ -33,8 +33,8 @@ Know your odds before you commit your chips.
 | Surface        | Where                                                                                 | Use it for                                                                              |
 | -------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `pokers` CLI   | `crates/pokers-cli`                                                                   | Scripts, notebooks, quick terminal checks — human tables or `--json`                    |
-| `@open-pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
-| Desktop app    | `packages/apps/cross/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@open-pokers/wasm`, bundled with Tauri 2 |
+| `@open.pokers/wasm` | `crates/pokers-wasm`                                                                  | Embed the engine in any web app — returns JSON strings, no card data leaves the browser |
+| Desktop app    | `packages/apps/cross/tauri`                                                          | Equity calculator, hand evaluator, and playground — Next.js UI over `@open.pokers/wasm`, bundled with Tauri 2 |
 | Landing site   | `packages/landing` → [hieudoanm.github.io/open.pokers](https://hieudoanm.github.io/open.pokers) | Marketing site only — the simulator moved to the desktop app                           |
 
 ```bash
@@ -43,7 +43,7 @@ cargo run --release -p pokers-cli -- equity --hero "As Ah" --board "Kh Qh 2c" -o
 cargo run --release -p pokers-cli -- evaluate "As Ks Qs Js Ts 9c 8d"
 
 # WASM (from the desktop app or any pnpm workspace consumer)
-import { equity, evaluate } from '@open-pokers/wasm';
+import { equity, evaluate } from '@open.pokers/wasm';
 equity('As,Ah', 'Kh,Qh,2c', 3, 10_000, 7n);   // JSON string or null
 ```
 
@@ -67,8 +67,8 @@ make ci          # fmt + clippy + tests + wasm pkg + web/desktop checks
 cargo test --workspace
 make wasm        # builds crates/pokers-wasm/pkg (needed by the desktop app)
 pnpm install
-pnpm --filter @open-pokers/tauri dev   # http://localhost:3400 (desktop frontend)
-pnpm --filter @open-pokers/landing dev       # http://localhost:3000 (marketing site)
+pnpm --filter @open.pokers/tauri dev   # http://localhost:3400 (desktop frontend)
+pnpm --filter @open.pokers/landing dev       # http://localhost:3000 (marketing site)
 ```
 
 ## License

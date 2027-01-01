@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { initSync } from '@open-pokers/wasm';
+import { initSync } from '@open.pokers/wasm';
 
 import { PlaygroundTool } from '@/components/PlaygroundTool';
 
@@ -11,7 +11,7 @@ initSync({
   module: readFileSync(
     join(
       process.cwd(),
-      'node_modules/@open-pokers/wasm/pkg/pokers_wasm_bg.wasm'
+      'node_modules/@open.pokers/wasm/pkg/pokers_wasm_bg.wasm'
     )
   ),
 });

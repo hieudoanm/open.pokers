@@ -10,12 +10,12 @@ make run ARGS="equity --hero 'As Ah' -n 10000"   # cargo run --release -- …
 
 pnpm install       # once per clone / after dep changes
 pnpm dev           # turbo dev — landing on :3000
-pnpm --filter @open-pokers/landing dev   # landing only
+pnpm --filter @open.pokers/landing dev   # landing only
 ```
 
 ## Fresh clone checklist
 
-1. `pnpm install` — links `@open-pokers/wasm` (`crates/pokers-wasm`).
+1. `pnpm install` — links `@open.pokers/wasm` (`crates/pokers-wasm`).
 2. `make wasm` — produces `pkg/` (gitignored; needs `wasm32` target +
    `wasm-bindgen-cli`, auto-installed by the Makefile). The landing
    `dev`/`build` scripts also do this automatically when `pkg/` is
@@ -24,7 +24,7 @@ pnpm --filter @open-pokers/landing dev   # landing only
 
 ## Troubleshooting
 
-- **`@open-pokers/wasm` resolves but `init()` fails in the desktop app** — stale
+- **`@open.pokers/wasm` resolves but `init()` fails in the desktop app** — stale
   `pkg/`; run `make wasm` to regenerate.
 - **`wasm-bindgen` version mismatch errors** — CLI and crate versions must
   match (0.2.130); reinstall with

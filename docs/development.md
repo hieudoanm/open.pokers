@@ -18,7 +18,7 @@ Crates:
 ## WebAssembly
 
 ```bash
-pnpm --filter @open-pokers/wasm run build:wasm
+pnpm --filter @open.pokers/wasm run build:wasm
 # or
 cd crates/pokers-wasm && make build-wasm
 ```
@@ -32,9 +32,9 @@ Node `26.15.0` and pnpm `12` are expected.
 
 ```bash
 pnpm install
-pnpm --filter @open-pokers/landing lint
-pnpm --filter @open-pokers/landing typecheck
-pnpm --filter @open-pokers/landing build
+pnpm --filter @open.pokers/landing lint
+pnpm --filter @open.pokers/landing typecheck
+pnpm --filter @open.pokers/landing build
 ```
 
 The Next.js static export lands in `packages/landing/out/`. Production uses

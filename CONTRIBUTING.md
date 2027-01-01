@@ -7,10 +7,10 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 pnpm install
-pnpm --filter @open-pokers/wasm run build:wasm
-pnpm --filter @open-pokers/landing lint
-pnpm --filter @open-pokers/landing typecheck
-pnpm --filter @open-pokers/landing build
+pnpm --filter @open.pokers/wasm run build:wasm
+pnpm --filter @open.pokers/landing lint
+pnpm --filter @open.pokers/landing typecheck
+pnpm --filter @open.pokers/landing build
 ```
 
 ## Conventions
