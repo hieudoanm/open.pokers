@@ -12,10 +12,13 @@ const NAV_ITEMS = [
   { href: '/playground', label: 'Playground' },
 ];
 
-export const AppHeader: FC = () => {
+export const AppHeader: FC<{ className?: string }> = ({
+  className = 'mb-8',
+}) => {
   const pathname = usePathname();
   return (
-    <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <header
+      className={`flex flex-wrap items-center justify-between gap-4 ${className}`}>
       <div className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG logo */}
         <img src="/logo.svg" alt="" className="h-8 w-8" />
