@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "pokers desktop app — Next.js static export packaged with Tauri",
+  "description": "pokers desktop app \u2014 Next.js static export packaged with Tauri",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -29,7 +29,6 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "e2e:capture": "python3 e2e/capture.py",
     "e2e:screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
